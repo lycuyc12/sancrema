@@ -140,6 +140,7 @@ body.glass .row:not(.main),body.glass .tile,body.glass .info{background:color-mi
 .wcp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--accent);color:var(--card);font:700 16px var(--font);cursor:pointer}.wcp svg{width:20px;height:20px}
 .wfb ol{margin:14px 0 0;padding-left:20px;font-size:14px;line-height:1.7;opacity:.85}
 .ed .lkb{margin-top:10px;padding:10px;border:1px solid var(--ebd);border-radius:14px}
+.ed .stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.ed .stg div{background:var(--eg);border:1px solid var(--ebd);border-radius:14px;padding:10px 6px;text-align:center}.ed .stg b{display:block;font-size:20px;color:var(--eh)}.ed .stg span{font-size:11px;color:var(--em)}.ed .stg .note{grid-column:1/-1;margin:0}
 </style>
 <style id="theme"></style>
 <script id="cfg" type="application/json">{"gh":{"repo":"","branch":"main"},"logo":"sc","img":"","ssid":"Eskere","pass":"Eskere","google":"www.tiktok.com/@luciusworkout","yandex":"www.tiktok.com/@luciusworkout","gis":"","tips":"","v":1795810153577,"i18n":{"ru":{"name":"SAN CREMA","tag":"coffee · bakery","promo":"","hours":"09:22-21:00","menu":"Kofe - 5 mamat\nFuse tea - 3 manat","addr":"Eskere"},"az":{"name":"SAN CREMA","tag":"coffee · bakery","promo":"","hours":"","menu":""},"en":{"name":"SAN CREMA","tag":"coffee · bakery","promo":"","hours":"","menu":""}},"soc":{"telegram":"www.tiktok.com/@luciusworkout","vk":"","instagram":"www.tiktok.com/@luciusworkout","whatsapp":"www.tiktok.com/@luciusworkout","tiktok":"www.tiktok.com/@luciusworkout","web":"","phone":"","map":""},"th":{"preset":"sancrema","bg":"#F3E5D0","card":"#FBF7F2","text":"#3B2314","accent":"#3B2314","font":"cap","radius":18,"btn":"fill","deco":"glow","tfont":"grot"},"pin":"0000","login":"admin","bg":{"mode":"theme","pat":"theme","c1":"","c2":"","img":""},"fx":{"season":"m8","venue":"cafe","anim":true},"hide":{"vc":true},"server":""}</script>
@@ -212,6 +213,9 @@ AD.push(['Шрифт названия','Başlıq şriftu','Title font']);
 AD.push(['Телефон','Telefon','Phone'],['Строка с номером для звонка','Zəng üçün nömrə sətri','A row with a number to call'],['Номер телефона','Telefon nömrəsi','Phone number']);
 AD.push(['Свои ссылки','Öz linkləriniz','Your own links'],['Удалить','Sil','Delete'],['+ Добавить ссылку','+ Link əlavə et','+ Add a link'],['Ссылка','Link','Link']);
 AD.push(['Оставьте пустым, чтобы не менять','Dəyişmək istəmirsinizsə boş buraxın','Leave empty to keep it'],['Пароль изменён. Нажмите «Сохранить»','Parol dəyişdirildi. «Yadda saxla» düyməsini basın','Password changed. Press “Save”']);
+AD.push(['Статистика посещений','Ziyarət statistikası','Visit statistics'],['Код счётчика (GoatCounter)','Sayğac kodu (GoatCounter)','Counter code (GoatCounter)'],['Открыть статистику','Statistikanı aç','Open statistics'],['Бесплатно: зарегистрируйтесь на goatcounter.com, придумайте код (например cardamon) и впишите его сюда. Считаются заходы и нажатия на кнопки. Ваши заходы после входа в меню не считаются.','Pulsuzdur: goatcounter.com saytında qeydiyyatdan keçin, kod seçin (məsələn cardamon) və buraya yazın. Girişlər və düymə toxunuşları sayılır. Menyuya daxil olduqdan sonra sizin girişləriniz sayılmır.','Free: sign up at goatcounter.com, pick a code (for example cardamon) and enter it here. Visits and button taps are counted. Your own visits after you sign in to the menu are not counted.']);
+AD.push(['Здесь можно смотреть количество заходов на сайт и нажатий на кнопки.','Burada saytın ziyarət sayını və düymələrə toxunuşları görə bilərsiniz.','Here you can see the number of visits to the site and button taps.']);
+AD.push(['Здесь показывается количество заходов на сайт и нажатий на кнопки.','Burada saytın ziyarət sayı və düymələrə toxunuşlar göstərilir.','The number of visits to the site and button taps is shown here.'],['Заходов всего','Ümumi giriş','Total visits'],['Сегодня','Bu gün','Today'],['Соцсети','Sosial şəbəkələr','Socials'],['Загрузка…','Yüklənir…','Loading…'],['Статистика доступна на опубликованном сайте','Statistika dərc olunmuş saytda mövcuddur','Statistics are available on the published site'],['Счётчик временно недоступен','Sayğac müvəqqəti əlçatmazdır','The counter is temporarily unavailable']);
 const ADM_MAP={az:{},en:{}};AD.forEach(r=>{ADM_MAP.az[r[0]]=r[1];ADM_MAP.en[r[0]]=r[2]});
 function trs(x){if(ADM.l==='ru'||typeof x!=='string')return x;const m=ADM_MAP[ADM.l],t=x.trim();if(m[t])return x.replace(t,m[t]);let r;
  if(r=t.match(/^(\d+) стилей оформления$/))return r[1]+({az:' üslub',en:' styles'}[ADM.l]);
@@ -250,25 +254,26 @@ const AZLOGO='<svg viewBox="0 0 64 40" fill="none"><path d="M6 34L32 8l26 26" st
 function AZ_FOOT(t){return`<div class="az"><div class="azc"><span class="azl">${AZLOGO}</span><div><b>${t.azq}</b><p>${t.azp}</p></div></div><a class="azb" href="https://wa.me/${AZTAP_WA}?text=${encodeURIComponent(t.azm)}" target="_blank" rel="noopener">${t.azb}</a></div><div class="azf"><span class="azl s">${AZLOGO}</span><b>AzTap</b></div>`}
 function render(){applyTheme();const t=T[L],nm=tx('name'),H=S.hide||{};
  const logo=S.logo==='img'&&S.img?`<img src="${S.img}" alt="">`:S.logo==='sc'?SCIMG:S.logo==='ini'?`<div class="ini">${esc(nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</div>`:CUP;
- const ro=(h,ic,lb)=>`<a class="row" href="${esc(h)}" target="_blank" rel="noopener"><span class="ic b" style="background:${BR[ic]||'var(--accent)'}">${IC[ic]}</span><span class="lb">${esc(lb)}</span>${CH}</a>`;
+ const ro=(h,ic,lb)=>`<a class="row" data-ev="${ic}" href="${esc(h)}" target="_blank" rel="noopener"><span class="ic b" style="background:${BR[ic]||'var(--accent)'}">${IC[ic]}</span><span class="lb">${esc(lb)}</span>${CH}</a>`;
  const menu=tx('menu').trim(),promo=tx('promo').trim(),hrs=tx('hours').trim(),addr=tx('addr').trim(),mp=link('map',S.soc.map||'');
  let h=`<div class="lang">${LANGS.map(l=>`<button data-l="${l}" class="${l===L?'on':''}">${l.toUpperCase()}</button>`).join('')}</div><div class="logo${S.logo==='sc'?' w':''}" id="lg">${logo}</div><h1>${esc(nm)}</h1><p class="tag">${esc(tx('tag'))}</p>`;
  if(promo&&!H.promo)h+=`<div class="promo"><span class="ic s">${IC.gift}</span><span>${esc(promo)}</span></div>`;
- if(menu&&!H.menu)h+=`<button class="row main" id="mn"><span class="ic b" style="background:var(--accent)">${IC.menu}</span><span class="lb">${t.menu}</span>${CH}</button>`;
- if(S.ssid&&!H.wifi)h+=`<div class="wfc${wfOpen?' open':''}"><button class="wfh" id="wf"><span class="ic b" style="background:var(--accent)">${IC.wifi}</span><span class="lb">${t.wifi}</span>${CH}</button><div class="wfb"><div class="wr"><span>${t.net}</span><b>${esc(S.ssid)}</b></div>${S.pass?`<div class="wp">${esc(S.pass)}</div><button class="wcp" id="wcp">${WCI}<span>${t.copy}</span></button>`:''}<ol><li>${t.s1}</li><li>${t.s2.replace('%s',esc(S.ssid))}</li>${S.pass?`<li>${t.s3}</li>`:''}</ol></div></div>`;
+ if(menu&&!H.menu)h+=`<button class="row main" id="mn" data-ev="menu"><span class="ic b" style="background:var(--accent)">${IC.menu}</span><span class="lb">${t.menu}</span>${CH}</button>`;
+ if(S.ssid&&!H.wifi)h+=`<div class="wfc${wfOpen?' open':''}"><button class="wfh" id="wf" data-ev="wifi"><span class="ic b" style="background:var(--accent)">${IC.wifi}</span><span class="lb">${t.wifi}</span>${CH}</button><div class="wfb"><div class="wr"><span>${t.net}</span><b>${esc(S.ssid)}</b></div>${S.pass?`<div class="wp">${esc(S.pass)}</div><button class="wcp" id="wcp">${WCI}<span>${t.copy}</span></button>`:''}<ol><li>${t.s1}</li><li>${t.s2.replace('%s',esc(S.ssid))}</li>${S.pass?`<li>${t.s3}</li>`:''}</ol></div></div>`;
  if(!H.rev){if(S.google)h+=ro(url(S.google),'gg',t.google);if(S.yandex)h+=ro(url(S.yandex),'ya',t.yandex);if(S.gis)h+=ro(url(S.gis),'g2',t.gis)}
  Object.keys(SOC).forEach(k=>{if(k==='map'||k==='phone'||H.soc)return;const x=link(k,S.soc[k]||'');if(x)h+=ro(x,k,t[k])});
  (S.links||[]).forEach(x=>{const lt=(x.t&&(x.t[L]||x.t.az||x.t.ru||x.t.en))||'',lu=url(x.u);if(!H.soc&&lu&&lt)h+=ro(lu,'link',lt)});
  if(mp&&!addr)h+=ro(mp,'map',t.map);
- if(S.soc.phone&&!H.vc)h+=`<a class="row" href="${esc(link('phone',S.soc.phone))}"><span class="ic b" style="background:${BR.phone}">${IC.phone}</span><span class="lb"><small>${t.phoneL}</small>${esc(S.soc.phone)}</span>${CH}</a>`;
+ if(S.soc.phone&&!H.vc)h+=`<a class="row" data-ev="phone" href="${esc(link('phone',S.soc.phone))}"><span class="ic b" style="background:${BR.phone}">${IC.phone}</span><span class="lb"><small>${t.phoneL}</small>${esc(S.soc.phone)}</span>${CH}</a>`;
  if((addr||hrs)&&!H.info)h+=`<div class="info">${addr?(mp?`<a href="${esc(mp)}" target="_blank" rel="noopener">${IC.map}<span>${esc(addr)}</span></a>`:`<div>${IC.map}<span>${esc(addr)}</span></div>`):''}${hrs?`<div>${IC.clock}<span>${esc(hrs)}</span></div>`:''}</div>`;
  
  h+=AZ_FOOT(t);
  $('#page').innerHTML=h;
  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('cafe-lang',L)}catch(e){}render()});
  const w=$('#wf');if(w)w.onclick=wifi;const wc=$('#wcp');if(wc)wc.onclick=cp;const m=$('#mn');if(m)m.onclick=menuModal;const v=$('#vc');if(v)v.onclick=vcard;
- $('#lg').onclick=()=>{logoTap.n=(Date.now()-logoTap.t>3000?0:logoTap.n)+1;logoTap.t=Date.now();if(logoTap.n>=5){logoTap.n=0;openPanel()}};if(S.fx&&S.fx.anim!==false)document.querySelectorAll('#page>.row,#page>.info,#page>.promo,#page>.pill').forEach((x,i)=>x.style.animationDelay=i*70+'ms');applyFx()}
+ $('#lg').onclick=()=>{logoTap.n=(Date.now()-logoTap.t>3000?0:logoTap.n)+1;logoTap.t=Date.now();if(logoTap.n>=5){logoTap.n=0;openPanel()}};if(S.fx&&S.fx.anim!==false)document.querySelectorAll('#page>.row,#page>.info,#page>.promo,#page>.pill').forEach((x,i)=>x.style.animationDelay=i*70+'ms');applyFx();if(!authed)trackVisit()}
 const logoTap={n:0,t:0};
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-ev]');if(!el||!CK_OK)return;const g=EVG[el.dataset.ev];if(!g)return;try{if(localStorage.getItem('skipvisit'))return}catch(x){}cHit(g)});
 function vcard(){const n=tx('name'),p=(S.soc.phone||'').replace(/[^\d+]/g,''),w=link('web',S.soc.web||''),v=['BEGIN:VCARD','VERSION:3.0','FN:'+n,'ORG:'+n];
  if(p)v.push('TEL;TYPE=WORK:'+p);if(w)v.push('URL:'+w);if(tx('addr'))v.push('ADR;TYPE=WORK:;;'+tx('addr')+';;;;');v.push('END:VCARD');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v.join('\\r\\n')],{type:'text/vcard'}));a.download=(n.replace(/[^\\wа-яё]+/gi,'_')||'contact')+'.vcf';document.body.appendChild(a);a.click();a.remove()}
@@ -276,6 +281,22 @@ document.getElementById('app').innerHTML='<div id="page"></div><div class="sheet
 function toast(t){const e=$('#toast');e.textContent=trs(t);e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
 function modal(html){const m=$('#wm');m.innerHTML=`<div class="modal">${html}<button class="btn o" id="cl">${T[L].close}</button></div>`;m.classList.add('on');$('#cl').onclick=()=>m.classList.remove('on')}
 function menuModal(){modal(`<div class="ssid">${T[L].menu}</div>`+tx('menu').split('\n').filter(x=>x.trim()).map(l=>{const [a,...b]=l.split(/\s+[—–-]\s+/);return`<div class="mi"><span>${esc(a)}</span><b>${esc(b.join(' — '))}</b></div>`}).join('')+'<div style="height:14px"></div>')}
+const CK='nfc-'+(location.host+'/'+(location.pathname.split('/')[1]||'')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''),CK_OK=location.protocol==='https:'&&!/claude/i.test(location.host),CAPI='https://countapi.mileshilliard.com/api/v1/';
+const EVG={wifi:'wifi',menu:'menu',gg:'rev',ya:'rev',g2:'rev',phone:'phone',telegram:'soc',vk:'soc',instagram:'soc',whatsapp:'soc',tiktok:'soc',web:'soc',link:'soc'};
+const dayKey=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function cHit(n){try{new Image().src=CAPI+'hit/'+CK+'-'+n+'?t='+Date.now()}catch(e){}}
+function trackVisit(){if(!CK_OK||trackVisit.d)return;trackVisit.d=1;try{if(localStorage.getItem('skipvisit')||location.hash==='#admin'||sessionStorage.getItem('vsd'))return;sessionStorage.setItem('vsd','1')}catch(e){}cHit('visits');cHit('d-'+dayKey())}
+let STC={t:0,h:''};
+async function loadStats(){const el=$('#stx');if(!el)return;
+ if(!CK_OK){el.innerHTML='<p class="note">'+trs('Статистика доступна на опубликованном сайте')+'</p>';return}
+ if(Date.now()-STC.t<60000&&STC.h){el.innerHTML=STC.h;return}
+ el.innerHTML='<p class="note">'+trs('Загрузка…')+'</p>';
+ const g=async n=>{try{const r=await fetch(CAPI+'get/'+CK+'-'+n+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();return Number(j.value)||0}catch(e){return null}};
+ const LB=[['visits','Заходов всего'],['d-'+dayKey(),'Сегодня'],['wifi','Wi-Fi'],['menu','Меню'],['rev','Отзывы'],['soc','Соцсети'],['phone','Телефон']];
+ const v=await Promise.all(LB.map(x=>g(x[0])));
+ if(v.every(x=>x===null)){if($('#stx'))$('#stx').innerHTML='<p class="note">'+trs('Счётчик временно недоступен')+'</p>';return}
+ STC={t:Date.now(),h:LB.map((x,i)=>`<div><b>${v[i]===null?'—':v[i]}</b><span>${trs(x[1])}</span></div>`).join('')};
+ if($('#stx'))$('#stx').innerHTML=STC.h}
 async function hashPw(p,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(s||'x'),iterations:120000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function cp(){try{navigator.clipboard.writeText(S.pass);toast(T[L].cdone)}catch(e){}}
 function wifi(){wfOpen=!wfOpen;const c=$('.wfc');if(c)c.classList.toggle('open',wfOpen);if(wfOpen&&S.pass)cp()}
@@ -283,7 +304,7 @@ let authed=false,EL='az';
 function openPanel(){$('#sh').classList.add('on');authed?editor():pinView()}
 function close(){$('#sh').classList.remove('on');if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}
 function pinView(){const p=$('#pn');p.className='panel dk';p.innerHTML=`<h3>Вход в настройки карты</h3><p class="note">Логин и пароль вы задаёте внутри настроек. Если не задавали: логин admin, пароль 0000.</p><label>Логин</label><input type="text" id="lu" autocapitalize="off" autocomplete="username"><label>Пароль</label><input type="password" id="lp" autocomplete="current-password"><button class="pb" id="po">Войти</button><button class="pb g" id="pc">Закрыть</button>`;
- trAdm(p);$('#po').onclick=async()=>{const u=$('#lu').value.trim(),pw=$('#lp').value;let ok=false;try{ok=u===(S.login||'admin')&&(S.ph?(await hashPw(pw,S.ps))===S.ph:pw===(S.pin||'0000'))}catch(e){}if(ok){authed=true;editor()}else toast('Неверный логин или пароль')};$('#pc').onclick=close}
+ trAdm(p);$('#po').onclick=async()=>{const u=$('#lu').value.trim(),pw=$('#lp').value;let ok=false;try{ok=u===(S.login||'admin')&&(S.ph?(await hashPw(pw,S.ps))===S.ph:pw===(S.pin||'0000'))}catch(e){}if(ok){authed=true;try{localStorage.setItem('skipvisit','1')}catch(e){}editor()}else toast('Неверный логин или пароль')};$('#pc').onclick=close}
 function fld(l,id,v,t='text',ph=''){return`<label>${l}</label><input type="${t}" id="${id}" value="${esc(v)}" placeholder="${esc(ph)}">`}
 const ES={open:{}};
 const c2=(on,txt,a)=>`<button class="c2${on?' on':''}" ${a}>${txt}</button>`;
@@ -329,12 +350,13 @@ function editor(){const t=S.th,I=S.i18n[EL],b=S.bg,fx=S.fx,p=$('#pn'),st=p.scrol
  ${[['Шрифт названия','tfont','ft'],['Шрифт сайта','bfont','fb']].map(([h,key,act])=>`<div class="cd"><h3>${h}</h3><div class="gr3">${TFN.map(([k,n])=>{const f=TF[k];return`<button class="ff${(t[key]||'theme')===k?' on':''}" data-a="${act}" data-v="${k}"><b style="font-family:${f?f[0]:FONTS[t.font]};font-weight:${act==='ft'?(f?f[1]:600):400};font-style:${f&&act==='ft'?f[2]:'normal'}">Aa</b><small>${n}</small></button>`}).join('')}</div></div>`).join('')}
  <div class="cd"><h3>Сезон и анимация</h3><p>Сезонное оформление меняет только атмосферу страницы, а не её содержание. На устройствах с отключённой анимацией движения не будет.</p><div class="ch">${seasons.map(m=>c2(fx.season===m[0],m[1],`data-a="se" data-v="${m[0]}"`)).join('')}</div><label class="sw2" style="margin-top:14px"><input type="checkbox" data-an="1" ${fx.anim!==false?'checked':''}>Анимация появления, блик на кнопке и фигурки</label></div>
  <div class="cd"><h3>Эффекты под ваше заведение ✨</h3><p>Тортики для кофейни, перчатки для бокса, мячи для спорта и другие детали на фоне. Не мешают нажатию кнопок.</p><div class="ch">${venues.map(m=>c2(fx.venue===m[0],m[1],`data-a="ve" data-v="${m[0]}"`)).join('')}</div></div>
+ <div class="cd"><h3>Статистика посещений</h3><div id="stx" class="stg"></div><p class="note" style="margin-top:12px">Здесь показывается количество заходов на сайт и нажатий на кнопки.</p></div>
  <div class="cd"><h3>Доступ и сохранение</h3>${fi('Логин владельца','login',S.login||'admin')}<label>Пароль владельца</label><input type="password" data-pw="1" placeholder="••••" autocomplete="new-password"><p class="note">Оставьте пустым, чтобы не менять</p>
  <h4>Автосохранение на GitHub</h4>${fi('Репозиторий (логин/название)','gh.repo',S.gh.repo,'text','ivan/cafe')}${fi('Ветка','gh.branch',S.gh.branch)}<label>Токен GitHub (хранится только на этом телефоне)</label><input type="password" data-f="@gh" value="${esc(ghtk())}">
- <p class="note" style="margin-top:12px">Кнопка «Сохранить» записывает config.json в репозиторий. Для обновления кода страницы скачайте index.html и замените файл.</p>
+ 
  <div class="ch" style="margin-top:8px">${c2(0,'Скачать index.html','data-a="dl"')}${c2(0,'Скопировать код','data-a="cpy"')}</div></div>
  <div class="ft"><button class="pbg" data-a="cc">Закрыть</button><button class="pbs" data-a="sv">Сохранить</button></div>`;
- trAdm(p);p.scrollTop=st;
+ trAdm(p);p.scrollTop=st;loadStats();
  p.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const v=a.dataset.v,k=a.dataset.a;
   if(k==='el')EL=v;
   else if(k==='th'){const q=P[v];Object.assign(S.th,{preset:v,bg:q.bg,card:q.card,text:q.text,accent:q.accent,font:q.font,radius:q.r!==undefined?q.r:20,btn:q.b||'fill',deco:q.deco||'ribs'});S.bg.pat='theme';S.bg.mode='theme';
